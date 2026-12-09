@@ -229,9 +229,7 @@ elseif(NOT TARGET arm_compute::arm_compute)
         elseif(EMSCRIPTEN)
             set(cmake_build_env
                 CC=emcc
-                CXX=em++
-                RANLIB=emranlib
-                AR=emar PARENT_SCOPE)
+                CXX=em++ PARENT_SCOPE)
 
             get_filename_component(toolchain_prefix "${CMAKE_CXX_COMPILER}" DIRECTORY)
             ov_arm_compute_add_option("toolchain_prefix" "${toolchain_prefix}/")
