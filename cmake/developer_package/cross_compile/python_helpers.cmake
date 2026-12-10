@@ -76,7 +76,7 @@ macro(ov_find_python3 find_package_mode)
         ov_cross_compile_define_debian_arch()
     endif()
 
-    find_package(Python3 ${find_package_mode} COMPONENTS Interpreter ${python3_development_component})
+    find_package(Python3 COMPONENTS Interpreter ${python3_development_component})
 
     if(NOT ENABLE_GIL_PYTHON_API)
         if(Python3_VERSION VERSION_LESS "3.13")
