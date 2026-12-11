@@ -73,7 +73,6 @@ macro(ov_find_python3 find_package_mode)
         # e.g. install libpython3-dev:<foreign arch> and finds its headers
         set(_old_CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ${CMAKE_FIND_ROOT_PATH_MODE_INCLUDE})
         set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE BOTH)
-        ov_cross_compile_define_debian_arch()
     endif()
 
     find_package(Python3 ${find_package_mode} COMPONENTS Interpreter ${python3_development_component})
@@ -89,7 +88,6 @@ macro(ov_find_python3 find_package_mode)
 
 
     if(CMAKE_CROSSCOMPILING AND LINUX)
-        ov_cross_compile_define_debian_arch_reset()
         set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ${_old_CMAKE_FIND_ROOT_PATH_MODE_INCLUDE})
     endif()
 
