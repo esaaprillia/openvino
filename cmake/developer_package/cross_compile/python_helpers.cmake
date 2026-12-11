@@ -49,7 +49,6 @@ endfunction()
 
 # Wrapper for find_package(Python3) to allow cross-compilation
 macro(ov_find_python3 find_package_mode)
-    # Settings for FindPython3.cmake
     if(NOT DEFINED Python3_USE_STATIC_LIBS)
         set(Python3_USE_STATIC_LIBS OFF)
     endif()
@@ -69,12 +68,15 @@ macro(ov_find_python3 find_package_mode)
     endif()
 
     if(CMAKE_CROSSCOMPILING AND LINUX)
-        # allow to find python headers from host in case of cross-compilation
-        # e.g. install libpython3-dev:<foreign arch> and finds its headers
+        find_package(Python3 ${find_package_mode} COMPONENTS Interpreter)
         set(_old_CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ${CMAKE_FIND_ROOT_PATH_MODE_INCLUDE})
-        set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE BOTH)
-        ov_cross_compile_define_debian_arch()
+        set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+        find_package(Python3 ${find_package_mode} COMPONENTS ${python3_development_component})
+        set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ${_old_CMAKE_FIND_ROOT_PATH_MODE_INCLUDE})
+    else()
+        find_package(Python3 ${find_package_mode} COMPONENTS Interpreter ${python3_development_component})
     endif()
+endmacro()
 
     find_package(Python3 ${find_package_mode} COMPONENTS Interpreter ${python3_development_component})
 
